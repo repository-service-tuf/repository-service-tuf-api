@@ -1,0 +1,37 @@
+name: 'Manage stale issues and pull requests'
+
+on:
+  schedule:
+  - cron: '0 0 * * *' # daily at 00:00 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    env:
+      STALE_DAYS: 45
+      CLOSE_DAYS: 15
+    steps:
+    - uses: actions/stale@v11
+      with:
+          # For both PRs and issues
+          days-before-stale: ${{ env.STALE_DAYS }}
+          days-before-close: ${{ env.CLOSE_DAYS }}
+
+          # Issue settings
+          stale-issue-message: 'This issue has had no activity for ${{ env.STALE_DAYS }} days. Comment to keep it open, or it will be closed in ${{ env.CLOSE_DAYS }} days.'
+          close-issue-message: 'Closing this issue due to inactivity.'
+          stale-issue-label: 'Stale'
+          exempt-issue-labels: 'do-not-close,work-in-progress,WIP'
+          exempt-all-issue-milestones: true
+
+          # PR settings
+          stale-pr-message: 'This PR is stale because it has been open ${{ vars.STALE_DAYS }} days with no activity. It will be closed in ${{ vars.CLOSE_DAYS }} days if no activity.'
+          close-pr-message: 'Closing this PR due to inactivity.'
+          stale-pr-label: 'Stale'
+          exempt-pr-labels: 'do-not-close,work-in-progress,WIP'
+          exempt-draft-pr: true
