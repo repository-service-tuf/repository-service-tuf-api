@@ -3,10 +3,29 @@
 #
 # SPDX-License-Identifier: MIT
 
+import subprocess
+import sys
+from pathlib import Path
+
 from fastapi import status
 
 
 class TestAPP:
+    def test_import_models_outside_repository(self, tmp_path, monkeypatch):
+        # Use a fresh interpreter so earlier imports can't hide missing files.
+        repo_root = Path(__file__).resolve().parents[2]
+        monkeypatch.setenv("PYTHONPATH", str(repo_root))
+        subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "from repository_service_tuf_api import "
+                "artifacts, bootstrap, config, delegations, metadata",
+            ],
+            cwd=tmp_path,
+            check=True,
+        )
+
     def test_root(self, test_client):
         response = test_client.get("/")
 

@@ -5,9 +5,12 @@
 
 import json
 from datetime import timezone
+from importlib.resources import files
 
 import pretend
 from fastapi import status
+
+from repository_service_tuf_api.examples import load_example
 
 URL = "/api/v1/config"
 MOCK_PATH = "repository_service_tuf_api.config"
@@ -15,10 +18,7 @@ MOCK_PATH = "repository_service_tuf_api.config"
 
 class TestPutSettings:
     def test_put_settings(self, test_client, monkeypatch, fake_datetime):
-        with open("tests/data_examples/config/update_settings.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("config/update_settings.json")
 
         mocked_bootstrap_state = pretend.call_recorder(
             lambda *a: pretend.stub(bootstrap=True)
@@ -59,11 +59,11 @@ class TestPutSettings:
     def test_put_settings_with_custom_targets(
         self, test_client, monkeypatch, fake_datetime
     ):
-        path = "tests/data_examples/config/update_settings_custom_targets.json"
-        with open(path) as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        path = files("tests").joinpath(
+            "data_examples/config/update_settings_custom_targets.json"
+        )
+        with path.open(encoding="utf-8") as f:
+            payload = json.load(f)
 
         mocked_bootstrap_state = pretend.call_recorder(
             lambda *a: pretend.stub(bootstrap=True)
@@ -103,10 +103,7 @@ class TestPutSettings:
         ]
 
     def test_put_settings_without_bootstrap(self, test_client, monkeypatch):
-        with open("tests/data_examples/config/update_settings.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("config/update_settings.json")
         mocked_bootstrap_state = pretend.call_recorder(
             lambda *a: pretend.stub(bootstrap=False, state=None)
         )
@@ -124,10 +121,7 @@ class TestPutSettings:
         assert mocked_bootstrap_state.calls == [pretend.call()]
 
     def test_put_settings_intermediate_state(self, test_client, monkeypatch):
-        with open("tests/data_examples/config/update_settings.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("config/update_settings.json")
         mocked_bootstrap_state = pretend.call_recorder(
             lambda *a: pretend.stub(bootstrap=False, state="signing")
         )

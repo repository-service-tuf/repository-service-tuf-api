@@ -3,7 +3,6 @@
 #
 # SPDX-License-Identifier: MIT
 
-import json
 from datetime import datetime, timezone
 from typing import Any, Dict
 
@@ -16,6 +15,7 @@ from repository_service_tuf_api import (
     repository_metadata,
     settings_repository,
 )
+from repository_service_tuf_api.examples import load_example
 
 
 class PutData(BaseModel):
@@ -45,9 +45,7 @@ class Settings(BaseModel):
     expiration: Dict[str, int]
 
 
-with open("tests/data_examples/config/update_settings.json") as f:
-    content = f.read()
-put_payload = json.loads(content)
+put_payload = load_example("config/update_settings.json")
 
 
 class PutPayload(BaseModel):
@@ -91,9 +89,7 @@ def put(payload: PutPayload):
     return PutResponse(data=data, message="Settings successfully submitted.")
 
 
-with open("tests/data_examples/config/settings.json") as f:
-    content = f.read()
-example_settings = json.loads(content)
+example_settings = load_example("config/settings.json")
 
 
 class GetResponse(BaseModel):

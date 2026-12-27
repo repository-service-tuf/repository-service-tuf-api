@@ -2,7 +2,6 @@
 #
 # SPDX-License-Identifier: MIT
 
-import json
 from datetime import datetime, timezone
 from typing import List
 
@@ -15,10 +14,9 @@ from repository_service_tuf_api import (
     repository_metadata,
 )
 from repository_service_tuf_api.common_models import TUFDelegations
+from repository_service_tuf_api.examples import load_example
 
-with open("tests/data_examples/metadata/delegation-payload.json") as f:
-    content = f.read()
-delegation_payload_example = json.loads(content)
+delegation_payload_example = load_example("metadata/delegation-payload.json")
 
 
 class ResponseData(BaseModel):

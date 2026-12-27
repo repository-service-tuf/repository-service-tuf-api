@@ -123,6 +123,10 @@ Tests
 
 We use `Tox <https://tox.wiki/en/latest/>`_ to manage running the tests.
 
+OpenAPI examples live in ``repository_service_tuf_api/examples/``. Tests can
+reuse them with ``load_example()`` from ``repository_service_tuf_api.examples``.
+Keep test-only payloads in ``tests/data_examples/``.
+
 Running tests
 
 .. code:: shell
