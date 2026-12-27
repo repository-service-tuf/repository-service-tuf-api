@@ -3,11 +3,12 @@
 #
 # SPDX-License-Identifier: MIT
 
-import json
 from datetime import timezone
 
 import pretend
 from fastapi import status
+
+from repository_service_tuf_api.examples import load_example
 
 BOOTSTRAP_URL = "/api/v1/bootstrap/"
 MOCK_PATH = "repository_service_tuf_api.bootstrap"
@@ -124,9 +125,7 @@ class TestPostBootstrap:
 
         monkeypatch.setattr(f"{MOCK_PATH}.datetime", fake_datetime)
 
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
 
         response = test_client.post(BOOTSTRAP_URL, json=payload)
 
@@ -171,9 +170,7 @@ class TestPostBootstrap:
 
         monkeypatch.setattr(f"{MOCK_PATH}.datetime", fake_datetime)
 
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         payload["metadata"]["root"]["signed"]["x-v-n-url"] = "http://url.com"
         response = test_client.post(BOOTSTRAP_URL, json=payload)
 
@@ -211,9 +208,7 @@ class TestPostBootstrap:
         monkeypatch.setattr(f"{MOCK_PATH}.get_task_id", lambda: "123")
         monkeypatch.setattr(f"{MOCK_PATH}.pre_lock_bootstrap", lambda *a: None)
 
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         payload["metadata"]["root"]["signed"]["x-url"] = "http://example.com"
 
         response = test_client.post(BOOTSTRAP_URL, json=payload)
@@ -247,9 +242,7 @@ class TestPostBootstrap:
         monkeypatch.setattr(f"{MOCK_PATH}.get_task_id", lambda: "123")
         monkeypatch.setattr(f"{MOCK_PATH}.pre_lock_bootstrap", lambda *a: None)
 
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         payload["metadata"]["root"]["signed"]["vendor-url"] = "http://url.com"
 
         response = test_client.post(BOOTSTRAP_URL, json=payload)
@@ -290,9 +283,7 @@ class TestPostBootstrap:
 
         monkeypatch.setattr(f"{MOCK_PATH}.datetime", fake_datetime)
 
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         payload["timeout"] = 600
 
         response = test_client.post(BOOTSTRAP_URL, json=payload)
@@ -318,10 +309,7 @@ class TestPostBootstrap:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         response = test_client.post(BOOTSTRAP_URL, json=payload)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
@@ -344,10 +332,7 @@ class TestPostBootstrap:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         response = test_client.post(BOOTSTRAP_URL, json=payload)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
@@ -368,10 +353,7 @@ class TestPostBootstrap:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         response = test_client.post(BOOTSTRAP_URL, json=payload)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
@@ -435,9 +417,7 @@ class TestPostBootstrap:
         )
         monkeypatch.setattr(f"{MOCK_PATH}.datetime", fake_datetime)
 
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         original_signed_keys = list(
             payload["metadata"]["root"]["signed"].keys()
         )
@@ -466,10 +446,7 @@ class TestPostBootstrap:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("bootstrap/payload_bins.json")
         del payload["settings"]["roles"]["bins"]
         response = test_client.post(BOOTSTRAP_URL, json=payload)
         assert response.status_code == status.HTTP_422_UNPROCESSABLE_ENTITY

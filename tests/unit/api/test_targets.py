@@ -2,12 +2,13 @@
 # SPDX-FileCopyrightText: 2022-2023 VMware Inc
 #
 # SPDX-License-Identifier: MIT
-import json
 from datetime import timezone
 from uuid import uuid4
 
 import pretend
 from fastapi import status
+
+from repository_service_tuf_api.examples import load_example
 
 ARTIFACTS_URL = "/api/v1/artifacts/"
 ARTIFACTS_DELETE_URL = "/api/v1/artifacts/delete"
@@ -17,10 +18,7 @@ MOCK_PATH = "repository_service_tuf_api.artifacts"
 
 class TestPostArtifacts:
     def test_post(self, monkeypatch, test_client, fake_datetime):
-        with open("tests/data_examples/artifacts/add_payload.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("artifacts/add_payload.json")
 
         mocked_bootstrap_state = pretend.call_recorder(
             lambda *a: pretend.stub(bootstrap=True)
@@ -68,10 +66,7 @@ class TestPostArtifacts:
     def test_post_with_add_task_id_to_custom(
         self, monkeypatch, test_client, fake_datetime
     ):
-        with open("tests/data_examples/artifacts/add_payload.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("artifacts/add_payload.json")
 
         mocked_bootstrap_state = pretend.call_recorder(
             lambda *a: pretend.stub(bootstrap=True)
@@ -133,10 +128,7 @@ class TestPostArtifacts:
     def test_post_publish_artifacts_false(
         self, monkeypatch, test_client, fake_datetime
     ):
-        with open("tests/data_examples/artifacts/add_payload.json") as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("artifacts/add_payload.json")
 
         # Disable publish_artifacts
         payload["publish_artifacts"] = False
@@ -184,9 +176,6 @@ class TestPostArtifacts:
         ]
 
     def test_post_without_bootstrap(self, monkeypatch, test_client):
-        with open("tests/data_examples/artifacts/add_payload.json") as f:
-            f_data = f.read()
-
         mocked_bootstrap_state = pretend.call_recorder(
             lambda *a: pretend.stub(bootstrap=False, state=None)
         )
@@ -194,7 +183,7 @@ class TestPostArtifacts:
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
 
-        payload = json.loads(f_data)
+        payload = load_example("artifacts/add_payload.json")
 
         response = test_client.post(ARTIFACTS_URL, json=payload)
         assert response.status_code == status.HTTP_404_NOT_FOUND
@@ -209,9 +198,6 @@ class TestPostArtifacts:
     def test_post_with_bootstrap_intermediate_state(
         self, monkeypatch, test_client
     ):
-        with open("tests/data_examples/artifacts/add_payload.json") as f:
-            f_data = f.read()
-
         mocked_bootstrap_state = pretend.call_recorder(
             lambda *a: pretend.stub(bootstrap=False, state="signing")
         )
@@ -219,7 +205,7 @@ class TestPostArtifacts:
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
 
-        payload = json.loads(f_data)
+        payload = load_example("artifacts/add_payload.json")
 
         response = test_client.post(ARTIFACTS_URL, json=payload)
         assert response.status_code == status.HTTP_404_NOT_FOUND

@@ -2,12 +2,11 @@
 #
 # SPDX-License-Identifier: MIT
 
-import json
-
 import pretend
 from fastapi import status
 
 from repository_service_tuf_api import BootstrapState
+from repository_service_tuf_api.examples import load_example
 
 DELEGATIONS_URL = "/api/v1/delegations/"
 DELEGATIONS_DELETE_URL = "/api/v1/delegations/delete"
@@ -41,9 +40,7 @@ class TestPostDelegationAPI:
         # Mock datetime
         monkeypatch.setattr(f"{MOCK_PATH}.datetime", fake_datetime)
 
-        # Load test payload
-        with open("tests/data_examples/metadata/delegation-payload.json") as f:
-            payload = json.loads(f.read())
+        payload = load_example("metadata/delegation-payload.json")
 
         # Make API request
         response = test_client.post(DELEGATIONS_URL, json=payload)
@@ -74,9 +71,7 @@ class TestPostDelegationAPI:
             ),
         )
 
-        # Load test payload
-        with open("tests/data_examples/metadata/delegation-payload.json") as f:
-            payload = json.loads(f.read())
+        payload = load_example("metadata/delegation-payload.json")
 
         # Make API request
         response = test_client.post(DELEGATIONS_URL, json=payload)
@@ -118,9 +113,7 @@ class TestPutDelegationAPI:
         # Mock datetime
         monkeypatch.setattr(f"{MOCK_PATH}.datetime", fake_datetime)
 
-        # Load test payload
-        with open("tests/data_examples/metadata/delegation-payload.json") as f:
-            payload = json.loads(f.read())
+        payload = load_example("metadata/delegation-payload.json")
 
         # Make API request
         response = test_client.put(DELEGATIONS_URL, json=payload)
@@ -152,9 +145,7 @@ class TestPutDelegationAPI:
             ),
         )
 
-        # Load test payload
-        with open("tests/data_examples/metadata/delegation-payload.json") as f:
-            payload = json.loads(f.read())
+        payload = load_example("metadata/delegation-payload.json")
 
         # Make API request
         response = test_client.put(DELEGATIONS_URL, json=payload)

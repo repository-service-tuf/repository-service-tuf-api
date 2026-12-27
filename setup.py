@@ -14,6 +14,7 @@ setup(
     author="Kairo de Araujo",
     author_email="kairo@dearaujo.nl",
     description="Repository Service for TUF REST API",
-    packages=find_packages(),
-    install_requires=["fastapi"],
+    packages=find_packages(exclude=["tests", "tests.*"]),
+    package_data={"repository_service_tuf_api.examples": ["*/*.json"]},
+    install_requires=["celery", "dynaconf", "fastapi", "redis"],
 )

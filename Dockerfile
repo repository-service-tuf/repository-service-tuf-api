@@ -40,5 +40,4 @@ RUN mkdir /data
 COPY app.py /opt/repository-service-tuf-api
 COPY entrypoint.sh /opt/repository-service-tuf-api
 COPY repository_service_tuf_api /opt/repository-service-tuf-api/repository_service_tuf_api
-COPY tests /opt/repository-service-tuf-api/tests
 ENTRYPOINT ["bash", "entrypoint.sh"]

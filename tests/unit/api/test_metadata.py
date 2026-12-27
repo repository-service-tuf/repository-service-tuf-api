@@ -6,11 +6,13 @@
 import copy
 import json
 from datetime import datetime, timezone
+from importlib.resources import files
 
 import pretend
 from fastapi import status
 
 import repository_service_tuf_api.common_models as common_models
+from repository_service_tuf_api.examples import load_example
 
 METADATA_URL = "/api/v1/metadata/"
 METADATA_ONLINE_URL = "/api/v1/metadata/online"
@@ -37,12 +39,7 @@ class TestPostMetadata:
         )
         monkeypatch.setattr(f"{MOCK_PATH}.get_task_id", lambda: "123")
         monkeypatch.setattr(f"{MOCK_PATH}.datetime", fake_datetime)
-        with open(
-            "tests/data_examples/metadata/update-root-payload.json"
-        ) as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("metadata/update-root-payload.json")
         response = test_client.post(METADATA_URL, json=payload)
 
         assert fake_datetime.now.calls == [pretend.call(timezone.utc)]
@@ -61,12 +58,7 @@ class TestPostMetadata:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open(
-            "tests/data_examples/metadata/update-root-payload.json"
-        ) as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("metadata/update-root-payload.json")
         response = test_client.post(METADATA_URL, json=payload)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND, response.text
@@ -88,12 +80,7 @@ class TestPostMetadata:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open(
-            "tests/data_examples/metadata/update-root-payload.json"
-        ) as f:
-            f_data = f.read()
-
-        payload = json.loads(f_data)
+        payload = load_example("metadata/update-root-payload.json")
         response = test_client.post(METADATA_URL, json=payload)
 
         assert response.status_code == status.HTTP_404_NOT_FOUND
@@ -459,9 +446,7 @@ class TestGetMetadataSign:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            md_content = f.read()
-        metadata_data = json.loads(md_content)
+        metadata_data = load_example("bootstrap/payload_bins.json")
         fake_metadata = pretend.stub(
             to_dict=pretend.call_recorder(
                 lambda: metadata_data["metadata"]["root"]
@@ -506,10 +491,7 @@ class TestGetMetadataSign:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            md_content = f.read()
-
-        metadata_data = json.loads(md_content)
+        metadata_data = load_example("bootstrap/payload_bins.json")
         fake_metadata = pretend.stub(
             to_dict=pretend.call_recorder(
                 lambda: metadata_data["metadata"]["root"]
@@ -568,9 +550,11 @@ class TestGetMetadataSign:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        path = "tests/data_examples/bootstrap/payload_custom_targets.json"
-        with open(path) as f:
-            data = json.loads(f.read())
+        path = files("tests").joinpath(
+            "data_examples/bootstrap/payload_custom_targets.json"
+        )
+        with path.open(encoding="utf-8") as f:
+            data = json.load(f)
 
         trusted_targets_dict = {
             "signatures": [{"keyid": "keyid", "sig": "sig"}],
@@ -653,10 +637,7 @@ class TestGetMetadataSign:
         monkeypatch.setattr(
             f"{MOCK_PATH}.bootstrap_state", mocked_bootstrap_state
         )
-        with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-            md_content = f.read()
-
-        metadata_data = json.loads(md_content)
+        metadata_data = load_example("bootstrap/payload_bins.json")
         trusted_root_dict = copy.deepcopy(metadata_data["metadata"]["root"])
         trusted_root_dict["signed"]["version"] = 10
         fake_trusted_metadata = pretend.stub(

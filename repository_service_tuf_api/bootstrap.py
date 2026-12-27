@@ -3,7 +3,6 @@
 #
 # SPDX-License-Identifier: MIT
 
-import json
 import logging
 import re
 import time
@@ -26,14 +25,12 @@ from repository_service_tuf_api.common_models import (
     TUFDelegations,
     TUFSigned,
 )
+from repository_service_tuf_api.examples import load_example
 
 # Pattern of allowed names to be used by custom target delegated roles
 DELEGATED_NAMES_PATTERN = "[a-zA-Z0-9_-]+"
 
-
-with open("tests/data_examples/bootstrap/payload_bins.json") as f:
-    content = f.read()
-payload_example = json.loads(content)
+payload_example = load_example("bootstrap/payload_bins.json")
 
 
 class Role(BaseModel):

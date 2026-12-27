@@ -3,7 +3,6 @@
 #
 # SPDX-License-Identifier: MIT
 
-import json
 from datetime import datetime, timezone
 from typing import Any, Dict, List
 
@@ -15,6 +14,7 @@ from repository_service_tuf_api import (
     get_task_id,
     repository_metadata,
 )
+from repository_service_tuf_api.examples import load_example
 
 
 class ResponseData(BaseModel):
@@ -105,9 +105,7 @@ class Artifact(BaseModel):
     path: str
 
 
-with open("tests/data_examples/artifacts/add_payload.json") as f:
-    content = f.read()
-add_payload = json.loads(content)
+add_payload = load_example("artifacts/add_payload.json")
 
 
 class AddPayload(BaseModel):
