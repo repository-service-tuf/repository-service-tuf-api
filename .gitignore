@@ -145,3 +145,6 @@ dmypy.json
 
 # Pycharm settings folder
 .idea
+
+# Ignore OpenIdea project files
+.openidea
