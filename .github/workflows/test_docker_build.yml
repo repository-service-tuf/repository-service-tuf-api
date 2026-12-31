@@ -2,6 +2,15 @@ name: Test Docker Image build
 
 on:
   pull_request:
+    paths:
+      - '.github/workflows/test_docker_build.yml'
+      - '.dockerignore'
+      - 'Dockerfile'
+      - 'Pipfile*'
+      - 'app.py'
+      - 'entrypoint.sh'
+      - 'repository_service_tuf_api/**'
+      - 'tests/**'
   workflow_dispatch:
 
 jobs:
