@@ -2,9 +2,9 @@
 Repository Service for TUF API
 ##############################
 
-.. note::
+  **Note**
 
-  This service is in Experimental stage.
+  This service is experimental.
 
 
 |OpenSSF Scorecard| |Test Docker Image build| |Tests and Lint| |Coverage|
@@ -78,9 +78,10 @@ your virtual environment.
 
 Install development requirements
 
-.. note::
-  if you want to use python venv directly you can use generate the
-  requirements.txt using `pipenv requirements --dev`
+  **Note**
+
+  If you use Python's ``venv``, save the output of
+  ``pipenv requirements --dev`` to ``requirements.txt``.
 
 .. code:: shell
 
